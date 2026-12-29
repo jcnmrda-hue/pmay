@@ -1,0 +1,57 @@
+PMAY NMRDA v9.5.3 + Individual NOC Tracking – START HERE
+
+WINDOWS (recommended, one-click)
+1. Extract the ZIP to a local folder such as C:\PMAY_NMRDA. Do not run it inside the ZIP.
+2. Double-click run_windows.bat.
+3. On first run, setup checks Python 3.11–3.13, creates the isolated .venv, installs the pinned packages, runs diagnostics and regression tests, then starts the website.
+4. Open http://localhost:8501. Keep the black command window open while using the website.
+5. Later starts reuse the .venv and recheck the installation.
+6. If startup fails, inspect logs/setup_*.log. Run doctor_windows.bat for database and encryption-key diagnostics.
+
+DAILY TALUKA / VILLAGE UPDATE (ONE CONTROL PANEL)
+1. In the left sidebar, open “Taluka-wise Progress”.
+2. On the first setup only, open “1. One-time Initial Taluka/Village Data — DPR 1 to DPR 6” at the top. Review and apply the safe baseline records once. Existing different locations are held as conflicts.
+3. For daily work, use “2. Daily GPS Village Excel Upload” immediately below the baseline section. Upload the latest GPS Village Excel workbook (.xlsx). Required fields: Latitude, Longitude, Village, Taluka and District. If available, the sheet name should be “Mapped Points”.
+4. Review safe updates and the existing-location conflict queue. A different existing Taluka/Village is never overwritten without an explicit approval for that workbook and current preview.
+5. Click “Update Verified Taluka & Village in Original PMAY App”. Only currently Verified applications are considered. Rejected, Withdrawn, Pending and Not Verified applications are excluded.
+6. Repeat with the latest GPS Excel each day. Each batch and every change is audited.
+7. For a separate Taluka-wise / Village-wise beneficiary count, use “Add Taluka-wise / Village-wise Beneficiary Source Files” on the same page. It is seeded with the 15 source files supplied for the initial register.
+8. Select one or more additional Taluka/Village Excel files, review the preview, and click Import. Identical file contents are skipped; repeated Application Numbers are counted once.
+9. The Taluka-wise and Village-wise Beneficiary Register appears below the main Taluka Progress comparison. It rechecks current PMAY status and counts Verified applications only. It does not alter GPS Taluka/Village assignments.
+
+MATCHING SAFEGUARDS
+- A coordinate must match exactly (rounded to 7 decimal places) to a unique source Village/Taluka record.
+- Only Nagpur district locations that match the NMRDA 691-village master are updated.
+- Duplicate coordinates with different labels, out-of-district records, non-master villages and unmatched points are not updated.
+- The dashboard uses Taluka/Village stored in applications.taluka and applications.village only. It does not assign Taluka from address, PIN, OSM, polygon, historical DPR or other mapping sources.
+- Application details, statuses, payments, DPR links and geo-tag source records are not changed by this updater.
+
+INDIVIDUAL NOC TRACKING (Added in this v9.5.3 update)
+1. Open “NOC Tracking” in the left sidebar.
+2. Each unique Application Number has one NOC status row; an applicant and beneficiary sharing the same Application Number are combined to avoid double counting.
+3. Use Taluka / Village / DPR / Record Type / NOC Status filters to find records. Edit NOC Status to Received or Pending and click Save NOC Status Changes.
+4. For bulk updates, download the NOC Update Template, fill Application Number and NOC Status, then upload it in Bulk Excel Update.
+5. Taluka-wise, Village-wise, DPR-wise and Pending/Received application lists can be downloaded as Excel.
+6. All records begin as Pending. The aggregate PDF does not identify individual Application Numbers, so it is not used to mark individuals Received.
+7. The uploaded 22-12-2026 Taluka-wise abstract has unreconciled totals; see PDF Abstract Validation in NOC Tracking.
+8. Read NOC_TRACKING_GUIDE_MR.md before upgrading. Preserve your existing pmay_integrated.db, matching pmay_pii.key, and taluka_village_beneficiary_register.db.
+
+
+SECURITY AND DATA
+- Keep data/pmay_integrated.db and data/security/pmay_pii.key together. They are a matched pair. Preserve data/taluka_village_beneficiary_register.db as well; it stores the separate Taluka/Village source register.
+- Never delete either file while troubleshooting. Keep backups of the PMAY database, matching key and Taluka/Village source register together. `backup_database.bat` includes all three.
+- The database contains encrypted personal identifiers; do not share the database, key or backups publicly.
+- The default web binding is local to this computer (localhost/127.0.0.1). Do not expose this prototype directly to the Internet or shared networks.
+
+OTHER OPERATING SYSTEMS
+- Docker: use start_docker_windows.bat on Windows or ./start_docker_mac_linux.sh on macOS/Linux.
+- Without Docker: install Python 3.11–3.13 and run ./run_local_mac_linux.sh.
+
+
+APPLICATION WORKFLOW QUEUES (introduced in v9.5.2; Windows SQLite fix in v9.5.3)
+1. Open Taluka-wise Progress or Geo-tagging Monitoring.
+2. Review Verified applications under Pending for Geotagging. Import the application geo-tag Excel from Excel Auto Import; the same Application Number must match exactly.
+3. Review the Not in DPR queue separately. A geo-tagged application is not added to a DPR unless it is present in the imported official DPR beneficiary workbook.
+4. After construction-stage geo-tag Excel is imported, review Pending Payment & Process. Payment status is linked by Application Number; a payment amount-only sheet is not treated as proof of payment.
+5. Citizen Status Lookup displays the original PMAY Citizen Status and these additional workflow milestones separately.
+6. Download Centre includes an Application Workflow Follow-up Register.

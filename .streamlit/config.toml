@@ -1,0 +1,7 @@
+[server]
+# The official Maharashtra village-boundary GeoJSON archive can be large.
+# Keep the upload ceiling consistent with gis_location_mapping.MAX_ARCHIVE_BYTES.
+maxUploadSize = 350
+
+[browser]
+gatherUsageStats = false

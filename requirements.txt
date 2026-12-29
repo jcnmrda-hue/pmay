@@ -1,0 +1,16 @@
+# Tested top-level runtime set for PMAY NMRDA v9.5.
+# Use the Python 3.13 runtime installed by the one-click setup script.
+streamlit==1.68.0
+pandas==2.2.3
+plotly==6.5.2
+openpyxl==3.1.5
+xlrd==2.0.1
+cryptography==46.0.4
+
+# HTML-backed portal .xls exports require an HTML parser during pre-read.
+lxml==6.2.1
+
+# Direct PDF generation for officer operational reports.
+reportlab==4.4.9
+# PDF regression tests inspect generated officer reports.
+pypdf==5.9.0

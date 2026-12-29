@@ -1,0 +1,38 @@
+.streamlit/secrets.toml
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.key
+__pycache__/
+*.pyc
+.venv/
+venv/
+exports/
+backups/
+logs/
+
+# PMAY local and confidential data
+data/
+reports/
+sample_uploads/
+backups/
+exports/
+logs/
+Updated Files/
+
+# Credentials and machine-specific files
+.streamlit/secrets.toml
+.env
+.pmay_venv_path.txt
+desktop.ini
+
+# Personal and beneficiary documents
+*.xlsx
+*.xls
+*.csv
+*.pdf
+
+sample_reports/
+
+hboard*
